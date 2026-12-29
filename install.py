@@ -141,6 +141,7 @@ extension_config = """
             # earthquake_maxradiuskm = 1000
             # earthquake_stale       = 10740
             # earthquake_server      = USGS
+            # earthquake_usgsmm      = 3
             # geonet_mmi             = 4
 
             #---Social Share Button Defaults. Define the text below under Labels---
