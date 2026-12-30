@@ -2355,6 +2355,34 @@ body .unitSwitch button[aria-pressed="true"] {
   background: #375a7f;
   color: #fff;
 }
+
+/* Beside the page title on phones, where the menu is collapsed; in the menu otherwise */
+.wx-stn-name .unitSwitch {
+  display: none;
+}
+
+@media only screen and (max-width: 768px) {
+  .genesis-nav-menu.responsive-menu .menu-item.unitSwitch {
+    display: none;
+  }
+
+  .wx-stn-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wx-stn-name .unitSwitch {
+    display: block;
+    flex: none;
+    margin: 0 0 10px 12px;
+  }
+
+  .wx-stn-name .unitSwitch button {
+    padding: 5px 10px;
+    text-transform: uppercase;
+  }
+}
 /* End US/Metric Switch */
 
 @media only screen and (max-width: 800px) {

@@ -253,7 +253,7 @@
                                         <li class="menu-item menu-item-4"><a href="$relative_url/about/" itemprop="url"><span itemprop="name">$obs.label.nav_about</span></a></li>
                                         #if $Extras.has_key('units_switch_enabled') and $Extras.units_switch_enabled == '1'
                                         <li class="menu-item unitSwitch" role="group" aria-label="$obs.label.units_switch">
-                                            <button type="button" data-units="us" aria-pressed="#if $wx_units == 'us' then 'true' else 'false'#">$obs.label.units_switch_us</button><button type="button" data-units="metric" aria-pressed="#if $wx_units == 'metric' then 'true' else 'false'#">$obs.label.units_switch_metric</button>
+                                            #include "units-switch.inc"
                                         </li>
                                         #end if
                                         #if $Extras.has_key('theme_toggle_enabled') and $Extras.theme_toggle_enabled == '1'

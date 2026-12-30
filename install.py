@@ -7,7 +7,7 @@ from io import StringIO
 
 # -------- extension info -----------
 
-VERSION = "1.7.1"
+VERSION = "1.7.2"
 NAME = "Belchertown"
 DESCRIPTION = "A clean modern skin with real time streaming updates and interactive charts. Modeled after BelchertownWeather.com"
 AUTHOR = "Pat OBrien, maintained by uajqq"
@@ -232,6 +232,7 @@ files = [
             "skins/Belchertown/skin.conf",
             "skins/Belchertown/belchertown-dark.min.css",
             "skins/Belchertown/style.css",
+            "skins/Belchertown/units-switch.inc",
         ],
     ),
     ("skins/Belchertown/about", ["skins/Belchertown/about/index.html.tmpl"]),

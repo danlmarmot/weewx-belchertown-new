@@ -180,6 +180,11 @@
             <div class="wx-stn-info-container">
                 <div class="wx-stn-name">
                     <h1>$obs.label.home_page_header</h1>                    
+                    #if $Extras.has_key('units_switch_enabled') and $Extras.units_switch_enabled == '1'
+                    <div class="unitSwitch" role="group" aria-label="$obs.label.units_switch">
+                        #include "units-switch.inc"
+                    </div>
+                    #end if
                 </div>
                 <div class="wx-stn-info">
                     $obs.label.powered_by

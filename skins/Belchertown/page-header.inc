@@ -20,6 +20,11 @@
 		#else if $page == "about"
                 <h1>$obs.label.about_page_header</h1>
 		#end if
+                #if $Extras.has_key('units_switch_enabled') and $Extras.units_switch_enabled == '1'
+                <div class="unitSwitch" role="group" aria-label="$obs.label.units_switch">
+                    #include "units-switch.inc"
+                </div>
+                #end if
             </div>
         </div>
         <div class="col-sm-5" style="float:right;">
