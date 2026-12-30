@@ -180,7 +180,12 @@
 
                 // Go to the saved units before anything is drawn. Without a cookie, stay put.
                 var saved = document.cookie.match(/(?:^|; )WxUnits=(us|metric)(?:;|$)/);
-                if (saved && saved[1] !== wxUnits) {
+                // Only try once: if the other copy is missing, some servers answer with this one,
+                // which would redirect forever.
+                if (!saved || saved[1] === wxUnits) {
+                    sessionStorage.removeItem("wxUnitsRedirected");
+                } else if (!sessionStorage.getItem("wxUnitsRedirected")) {
+                    sessionStorage.setItem("wxUnitsRedirected", "1");
                     location.replace(otherUnitsUrl());
                     return;
                 }

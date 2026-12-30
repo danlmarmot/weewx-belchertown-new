@@ -1,3 +1,8 @@
+1.7.1 December 30, 2026
+
+- Fix for a crash the first time a report runs with earthquakes enabled, because the json folder didn't exist yet.
+- Fix for the US/metric switch redirecting forever if the metric pages are missing and the web server answers with the home page instead.
+
 1.7.0 December 30, 2026
 
 - New US/metric switch in the menu, which remembers the visitor's choice in a cookie. It is off by default and needs a second report that renders the site in metric units. See "US/metric switch" in the README.

@@ -49,7 +49,7 @@ if weewx.__version__ < "5":
 log = logging.getLogger(__name__)
 
 # Print version in syslog for easier troubleshooting
-VERSION = "1.7.0"
+VERSION = "1.7.1"
 log.info(f"version {VERSION}")
 
 
@@ -181,6 +181,10 @@ class getData(SearchList):
                 weewx_root,
                 config_dict["StdReport"]["HTML_ROOT"],
             )
+
+        # The forecast and earthquake downloads are saved here before any
+        # report files are generated, so on a first run it may not exist yet
+        os.makedirs(os.path.join(html_root, "json"), exist_ok=True)
 
         # Setup UTC offset hours for moment.js in index.html
         moment_js_stop_struct = time.localtime(time.time())
