@@ -2356,8 +2356,9 @@ body .unitSwitch button[aria-pressed="true"] {
   color: #fff;
 }
 
-/* Beside the page title on phones, where the menu is collapsed; in the menu otherwise */
-.wx-stn-name .unitSwitch {
+/* On phones, where the menu is collapsed: beside the timestamp on the home page and the title on other pages.
+   In the menu otherwise. */
+.wx-stn-info-container .unitSwitch {
   display: none;
 }
 
@@ -2372,13 +2373,28 @@ body .unitSwitch button[aria-pressed="true"] {
     justify-content: center;
   }
 
-  .wx-stn-name .unitSwitch {
+  .wx-stn-info-container .unitSwitch {
     display: block;
     flex: none;
     margin: 0 0 10px 12px;
   }
 
-  .wx-stn-name .unitSwitch button {
+  .frontpage .updated-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .frontpage .updated-wrapper .onlineMarkerOuter {
+    padding: 0;
+  }
+
+  .frontpage .updated-wrapper .updated,
+  .frontpage .updated-wrapper .unitSwitch {
+    margin-bottom: 0;
+  }
+
+  .wx-stn-info-container .unitSwitch button {
     padding: 5px 10px;
     text-transform: uppercase;
   }

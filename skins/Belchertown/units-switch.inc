@@ -1,5 +1,5 @@
 #encoding UTF-8
-## Buttons for the US/metric switch. Shown in the menu on wide screens and beside the page title on phones.
+## Buttons for the US/metric switch. Shown in the menu on wide screens and beside the timestamp or page title on phones.
 #if $unit.unit_type.outTemp == "degree_C"
 #set $us_pressed = "false"
 #set $metric_pressed = "true"
