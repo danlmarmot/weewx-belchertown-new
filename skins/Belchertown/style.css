@@ -2321,6 +2321,42 @@ input:checked+.slider:before {
 
 /* End Dark Mode Switch */
 
+/* US/Metric Switch */
+.unitSwitch {
+  display: inline-block;
+  margin: 0 12px;
+  white-space: nowrap;
+}
+
+.unitSwitch button {
+  padding: 2px 10px;
+  border: 1px solid #375a7f;
+  background: transparent;
+  color: #333;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+body.dark .unitSwitch button {
+  color: #fff;
+}
+
+.unitSwitch button:first-child {
+  border-radius: 12px 0 0 12px;
+  border-right: 0;
+}
+
+.unitSwitch button:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+body .unitSwitch button[aria-pressed="true"] {
+  background: #375a7f;
+  color: #fff;
+}
+/* End US/Metric Switch */
+
 @media only screen and (max-width: 800px) {
   .themeSwitchLabel {
     margin-top: 10px;

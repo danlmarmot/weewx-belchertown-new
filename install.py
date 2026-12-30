@@ -7,7 +7,7 @@ from io import StringIO
 
 # -------- extension info -----------
 
-VERSION = "1.6"
+VERSION = "1.7.0"
 NAME = "Belchertown"
 DESCRIPTION = "A clean modern skin with real time streaming updates and interactive charts. Modeled after BelchertownWeather.com"
 AUTHOR = "Pat OBrien, maintained by uajqq"
@@ -55,6 +55,7 @@ extension_config = """
             # belchertown_locale   = "auto"
             # theme                = "light"
             # theme_toggle_enabled = 1
+            # units_switch_enabled = 0 # needs a second, metric report; see the README
             # site_title           = "My Weather Website"
             # logo_image           = ""
             # logo_image_dark      = ""

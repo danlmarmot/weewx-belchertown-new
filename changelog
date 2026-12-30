@@ -1,3 +1,9 @@
+1.7.0 December 30, 2026
+
+- New US/metric switch in the menu, which remembers the visitor's choice in a cookie. It is off by default and needs a second report that renders the site in metric units. See "US/metric switch" in the README.
+- New `earthquake_usgsmm` setting for the minimum magnitude of USGS earthquakes (default 3).
+- Fix for a typo in `copy_once` that kept the skin images from being copied.
+
 1.6 November 26, 2025
 
 Minor bug fixes for specific circumstances. Most notable changes are code standardization/modernization. 

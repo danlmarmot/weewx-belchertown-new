@@ -156,6 +156,49 @@
         </script>
         #end if
 
+        #if $Extras.has_key('units_switch_enabled') and $Extras.units_switch_enabled == '1' and $page != "kiosk" and $page != "pi"
+        ## US/metric switch. The site is rendered twice: US units at the top level and metric units under metric/.
+        ## The switch moves between the same page in each copy and saves the choice in the WxUnits cookie.
+        #if $unit.unit_type.outTemp == "degree_C"
+        #set $wx_units = "metric"
+        #else
+        #set $wx_units = "us"
+        #end if
+        <script>
+            var wxUnits = "$wx_units";
+            var wxUnitsRoot = "$relative_url/";
+        </script>
+        #raw
+        <script>
+            (function() {
+                // The same page (with any query string) in the other copy of the site
+                function otherUnitsUrl() {
+                    var root = new URL(wxUnitsRoot, location.href).href;
+                    var page = location.href.slice(root.length);
+                    return new URL(wxUnits === "metric" ? "../" : "metric/", root).href + page;
+                }
+
+                // Go to the saved units before anything is drawn. Without a cookie, stay put.
+                var saved = document.cookie.match(/(?:^|; )WxUnits=(us|metric)(?:;|$)/);
+                if (saved && saved[1] !== wxUnits) {
+                    location.replace(otherUnitsUrl());
+                    return;
+                }
+
+                document.addEventListener("click", function(event) {
+                    var button = event.target.closest(".unitSwitch button");
+                    if (!button) return;
+                    var units = button.getAttribute("data-units");
+                    document.cookie = "WxUnits=" + units + "; max-age=31536000; path=/; SameSite=Lax";
+                    if (units !== wxUnits) {
+                        location.href = otherUnitsUrl();
+                    }
+                });
+            })();
+        </script>
+        #end raw
+        #end if
+
         #if os.path.exists("header.inc") and $page != "kiosk"
         #include "header.inc"
         #end if
@@ -203,6 +246,11 @@
                                         <li class="menu-item menu-item-2"><a href="$relative_url/records/" itemprop="url"><span itemprop="name">$obs.label.nav_records</span></a></li>
                                         <li class="menu-item menu-item-3"><a href="$relative_url/reports/" itemprop="url"><span itemprop="name">$obs.label.nav_reports</span></a></li>
                                         <li class="menu-item menu-item-4"><a href="$relative_url/about/" itemprop="url"><span itemprop="name">$obs.label.nav_about</span></a></li>
+                                        #if $Extras.has_key('units_switch_enabled') and $Extras.units_switch_enabled == '1'
+                                        <li class="menu-item unitSwitch" role="group" aria-label="$obs.label.units_switch">
+                                            <button type="button" data-units="us" aria-pressed="#if $wx_units == 'us' then 'true' else 'false'#">$obs.label.units_switch_us</button><button type="button" data-units="metric" aria-pressed="#if $wx_units == 'metric' then 'true' else 'false'#">$obs.label.units_switch_metric</button>
+                                        </li>
+                                        #end if
                                         #if $Extras.has_key('theme_toggle_enabled') and $Extras.theme_toggle_enabled == '1'
                                         <label class="themeSwitchLabel">
                                             <input type="checkbox" id="themeSwitch" $themeSwitchChecked>

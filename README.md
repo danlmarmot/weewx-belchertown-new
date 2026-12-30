@@ -22,6 +22,36 @@ Features include:
 
 Full documentation on installation, configuration, the skin's extensive features, and troubleshooting, can be found in the [wiki](https://github.com/uajqq/weewx-belchertown-new/wiki).
 
+### US/metric switch
+
+The menu can show a switch between US and metric units. The visitor's choice is saved for a year in a cookie named `WxUnits`.
+
+It works by rendering the site twice, with US units at the top level and metric units in a `metric` subdirectory, so charts, records and NOAA reports all follow the switch. In `weewx.conf`, set `units_switch_enabled = 1` on your existing report and add a second one:
+
+```ini
+[StdReport]
+    [[Belchertown]]
+        skin = Belchertown
+        HTML_ROOT = public_html
+        unit_system = us
+        [[[Extras]]]
+            units_switch_enabled = 1
+
+    [[BelchertownMetric]]
+        skin = Belchertown
+        HTML_ROOT = public_html/metric    # must be "metric" inside the first report's HTML_ROOT
+        unit_system = metric
+        [[[Units]]]
+            [[[[Groups]]]]
+                group_rain = mm
+                group_rainrate = mm_per_hour
+        [[[Extras]]]
+            units_switch_enabled = 1
+            forecast_units = ca    # Celsius and km/h
+```
+
+Repeat any other `Extras` and `Labels` you've set in both reports. Put the metric report before any `[[FTP]]` or `[[RSYNC]]` report so it's uploaded in the same cycle. Each report downloads its own forecast, so this doubles the number of forecast API calls.
+
 ---
 
 ### Credits
